@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ani-Styles — Anime wall posters, polaroids, stickers and cards</title>
+    <meta
+      name="description"
+      content="Put your favourite scenes on your wall. Anime wall posters, poster packs, polaroids, stickers and collectible cards."
+    />
+
+    <!-- Google Fonts: Shippori Mincho B1, Zen Kaku Gothic New, Yuji Syuku -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Compiled Tailwind CSS v4 -->
+    <link rel="stylesheet" href="dist/output.css" />
+  </head>
+  <body class="overflow-x-clip antialiased">
+    <!-- Skip link for keyboard users -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-gold focus:px-4 focus:py-2 focus:font-bold focus:text-ink"
+    >
+      Skip to main content
+    </a>
+
+    <!-- ================= SLIM FROSTED-WHITE NAVBAR ================= -->
+    <header class="nav-glass sticky top-0 z-40">
+      <div class="site-container flex min-h-16 items-center justify-between gap-4 py-2">
+        <!-- Wordmark + tiny decorative sticker mount -->
+        <div id="nav-brand" class="flex shrink-0 items-center">
+          <a
+            href="#home"
+            class="font-display text-[20px] tracking-tight text-ink hover:text-cobalt"
+          >
+            Ani-Styles
+          </a>
+        </div>
+
+        <!-- Desktop plain text links -->
+        <nav aria-label="Main navigation" class="hidden md:block">
+          <ul class="flex items-center gap-7 text-[15px] font-medium">
+            <li><a href="#home" class="hover:text-cobalt">Home</a></li>
+            <li><a href="#shop" class="hover:text-cobalt">Shop</a></li>
+            <li><a href="#newsletter" class="hover:text-cobalt">Newsletter</a></li>
+          </ul>
+        </nav>
+
+        <!-- Search (desktop), cart, mobile menu -->
+        <div class="flex items-center gap-2">
+          <form id="nav-search-form" role="search" class="hidden lg:block">
+            <label for="nav-search" class="sr-only">Search prints</label>
+            <input
+              id="nav-search"
+              type="search"
+              placeholder="Search prints"
+              autocomplete="off"
+              class="min-h-11 w-44 border border-ink bg-white px-3 text-[14px] text-ink placeholder:text-ink/55"
+            />
+          </form>
+
+          <!-- Cart button: vermilion with gold badge & ink number -->
+          <button
+            id="cart-toggle"
+            type="button"
+            class="btn-vermilion inline-flex min-h-11 cursor-pointer items-center gap-2 px-3.5 text-[14px] font-bold"
+            aria-label="Open cart, 0 items"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="h-5 w-5"
+              aria-hidden="true"
+            >
+              <circle cx="8" cy="21" r="1" />
+              <circle cx="19" cy="21" r="1" />
+              <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+            </svg>
+            <span class="hidden sm:inline">Cart</span>
+            <span
+              id="cart-count"
+              class="inline-flex min-w-6 items-center justify-center rounded-full bg-gold px-1.5 py-0.5 text-[14px] font-bold text-ink"
+            >
+              0
+            </span>
+          </button>
+
+          <!-- Mobile menu button -->
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            class="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-ink text-ink hover:border-cobalt md:hidden"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <svg
+              id="icon-menu"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="h-5 w-5"
+              aria-hidden="true"
+            >
+              <line x1="4" x2="20" y1="6" y2="6" />
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="18" y2="18" />
+            </svg>
+            <svg
+              id="icon-close"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="hidden h-5 w-5"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile dropdown menu -->
+      <nav
+        id="mobile-menu"
+        aria-label="Mobile navigation"
+        class="hidden border-t border-ink bg-white md:hidden"
+      >
+        <div class="site-container flex flex-col gap-2 py-4">
+          <a href="#home" class="min-h-11 py-2 text-[16px] font-medium text-ink hover:text-cobalt">Home</a>
+          <a href="#shop" class="min-h-11 py-2 text-[16px] font-medium text-ink hover:text-cobalt">Shop</a>
+          <a href="#newsletter" class="min-h-11 py-2 text-[16px] font-medium text-ink hover:text-cobalt">Newsletter</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- ================= HERO: COLLECTOR'S CATALOGUE OVER BOTANICAL ART ================= -->
+      <section
+        id="home"
+        class="relative flex min-h-[calc(100vh-64px)] items-center justify-center overflow-x-clip px-4 py-10 sm:px-8 sm:py-12 lg:px-14 lg:py-10"
+        aria-label="Featured anime prints"
+      >
+        <!-- Full-bleed responsive artwork background -->
+        <picture class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
+          <source media="(min-width: 768px)" srcset="images/hero-bg-desktop.webp" type="image/webp" width="1672" height="941" />
+          <img
+            src="images/hero-bg-mobile.webp"
+            alt=""
+            width="941"
+            height="1672"
+            fetchpriority="high"
+            decoding="sync"
+            class="h-full w-full object-cover object-center"
+          />
+        </picture>
+
+        <!-- Solid white collector's catalogue panel (with sticker mount) -->
+        <div
+          id="poster-carousel"
+          class="catalogue-panel relative z-10 w-full px-5 py-7 sm:px-8 sm:py-9 lg:px-10 lg:py-10"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Featured prints catalogue"
+          tabindex="0"
+        >
+          <div id="hero-panel" class="pointer-events-none absolute inset-0 z-30" aria-hidden="true"></div>
+          <!-- Centred headline, Japanese accent line & vermilion button -->
+          <div class="mx-auto text-center">
+            <h1 class="hero-title text-ink">
+              Art for your wall
+            </h1>
+            <p class="mt-2 inline-flex flex-col items-center">
+              <span
+                lang="ja"
+                class="font-quote text-[24px] leading-snug text-vermilion sm:text-[30px] lg:text-[34px]"
+              >
+                好きを飾ろう
+              </span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 180 10"
+                fill="none"
+                aria-hidden="true"
+                class="mt-0.5 h-2.5 w-36 text-vermilion sm:w-44"
+              >
+                <path
+                  d="M2 6.5C38 2.8 112 2.2 178 6.2"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </p>
+            <p class="mx-auto mt-1.5 max-w-[46ch] text-[14px] text-ink sm:text-[16px]">
+              <span class="italic">(suki o kazarō)</span> Let&rsquo;s display what we love.
+            </p>
+            <div class="mt-6">
+              <a
+                href="#shop"
+                class="btn-vermilion inline-flex min-h-12 items-center px-7 text-[16px] font-bold"
+              >
+                Shop posters
+              </a>
+            </div>
+          </div>
+
+          <!-- Thin rule separating headline from featured catalogue -->
+          <div class="mt-6 border-t border-ink/20 pt-6 sm:mt-8 sm:pt-8">
+            <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-8">
+              <!-- Left (desktop) / Bottom (phone): 5 clickable featured rows -->
+              <div
+                id="featured-list"
+                class="order-2 flex flex-col divide-y divide-ink/15 border-y border-ink/15 lg:order-1 lg:col-span-6"
+                role="group"
+                aria-label="Choose a featured print"
+              ></div>
+
+              <!-- Right (desktop) / Top (phone): overlapping tilted poster stack -->
+              <div class="order-1 lg:order-2 lg:col-span-6 lg:-mr-24">
+                <div id="poster-stage" class="poster-stage" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= EDITORIAL S-CURVE SHOWCASE (id="shop") ================= -->
+      <section
+        id="shop"
+        class="bg-ink py-0 sm:py-8 lg:py-12"
+        aria-label="Featured Ani-Styles collection"
+      >
+        <div class="showcase-shell">
+          <div id="showcase-stickers" class="pointer-events-none absolute inset-0 z-10" aria-hidden="true"></div>
+          <!-- Brand block on the washi paper side -->
+          <div class="showcase-brand">
+            <span class="brush-seal" lang="ja" aria-hidden="true">絵</span>
+            <h2 class="mt-4 font-display text-[36px] font-extrabold leading-none tracking-tight text-ink lg:text-[42px]">
+              Ani-Styles
+            </h2>
+            <p class="mt-2 text-[15px] font-medium text-ink/85">
+              Posters, polaroids and stickers
+            </p>
+            <figure class="mt-6 border-t border-ink/25 pt-4">
+              <blockquote lang="ja" class="font-quote text-[22px] leading-snug text-ink lg:text-[24px]">
+                好きこそ物の上手なれ
+              </blockquote>
+              <figcaption class="mt-2 text-[13px] leading-relaxed text-ink/80">
+                <span class="italic">suki koso mono no jōzu nare</span><br />
+                &ldquo;What we love, we grow good at.&rdquo;
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- 6 featured items rendered dynamically from products.js -->
+          <ul id="showcase-list" class="showcase-list"></ul>
+        </div>
+      </section>
+
+      <!-- ================= FULL FILTERABLE PRODUCT GRID ================= -->
+      <section
+        id="browse"
+        class="browse-paper section-pad relative text-ink"
+        aria-labelledby="browse-heading"
+      >
+        <div id="browse-section" class="pointer-events-none absolute inset-0 z-10 overflow-hidden" aria-hidden="true"></div>
+        <div class="site-container relative z-20">
+          <!-- Quote above grid (one of the 3 allowed quotes) -->
+          <figure class="mb-8 max-w-[60ch]">
+            <blockquote lang="ja" class="font-quote text-[26px] leading-snug text-ink sm:text-[32px]">
+              十人十色
+            </blockquote>
+            <figcaption class="mt-1 text-[14px] text-ink/75">
+              <span class="italic">jūnin toiro</span> &mdash; &ldquo;Ten people, ten colours.&rdquo;
+            </figcaption>
+          </figure>
+
+          <div class="flex flex-wrap items-baseline justify-between gap-4">
+            <div class="flex items-center">
+              <h2 id="browse-heading" class="text-[28px] sm:text-[40px]">Browse all prints</h2>
+              <span id="browse-heading-sticker" class="inline-flex items-center" aria-hidden="true"></span>
+            </div>
+            <p id="product-count" class="text-[14px] font-medium text-ink/65" aria-live="polite"></p>
+          </div>
+
+          <!-- Underline category tabs + search bar -->
+          <div class="mt-6 flex flex-col gap-4 border-b border-ink/15 pb-3 md:flex-row md:items-center md:justify-between">
+            <div
+              id="filter-bar"
+              class="flex flex-wrap gap-5"
+              role="group"
+              aria-label="Filter products by category"
+            ></div>
+
+            <div class="w-full md:w-56">
+              <label for="shop-search" class="sr-only">Search prints</label>
+              <input
+                id="shop-search"
+                type="search"
+                placeholder="Search prints"
+                autocomplete="off"
+                class="min-h-11 w-full border border-ink/35 bg-white px-3 text-[15px] text-ink placeholder:text-ink/50"
+              />
+            </div>
+          </div>
+
+          <!-- Exhibition-wall grid (no card boxes): 1 phone, 2 tablet, 4 desktop -->
+          <div
+            id="product-grid"
+            class="mt-12 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4"
+          ></div>
+
+          <!-- No results state -->
+          <div
+            id="no-results"
+            class="mt-12 hidden border border-ink/25 p-8"
+          >
+            <h3 class="text-[24px]">No results</h3>
+            <p class="mt-2 text-[16px] text-ink/75">
+              Try another search or reset the filters.
+            </p>
+            <button
+              id="reset-filters-btn"
+              type="button"
+              class="btn-vermilion mt-5 inline-flex min-h-11 cursor-pointer items-center px-5 text-[15px] font-bold"
+            >
+              Reset filters
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= NEWSLETTER BAND: SOLID VERMILION ================= -->
+      <section
+        id="newsletter"
+        class="on-vermilion section-pad relative overflow-hidden bg-vermilion text-white"
+        aria-labelledby="newsletter-heading"
+      >
+        <div id="newsletter-section" class="pointer-events-none absolute inset-0 z-10" aria-hidden="true"></div>
+        <div class="site-container relative z-20 grid grid-cols-1 items-end gap-8 md:grid-cols-12">
+          <div class="md:col-span-6">
+            <figure class="mb-4">
+              <blockquote lang="ja" class="font-quote text-[26px] leading-snug text-white sm:text-[30px]">
+                一期一会
+              </blockquote>
+              <figcaption class="mt-1 text-[14px] text-white">
+                <span class="italic">ichi-go ichi-e</span> &mdash; &ldquo;One time, one meeting.&rdquo;
+              </figcaption>
+            </figure>
+            <h2 id="newsletter-heading" class="text-[28px] sm:text-[40px]">
+              New drops, first
+            </h2>
+            <p class="mt-2 text-[14px] text-white">
+              Demo only &mdash; no email is sent.
+            </p>
+          </div>
+
+          <form
+            id="newsletter-form"
+            class="flex flex-col gap-3 sm:flex-row sm:items-end md:col-span-6"
+            novalidate
+          >
+            <div class="flex-1">
+              <label for="newsletter-email" class="sr-only">Email address</label>
+              <input
+                id="newsletter-email"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                class="min-h-12 w-full border-2 border-white bg-white px-4 text-[16px] text-ink placeholder:text-ink/55"
+              />
+            </div>
+            <button
+              type="submit"
+              class="inline-flex min-h-12 shrink-0 cursor-pointer items-center justify-center bg-ink px-6 text-[16px] font-bold text-white transition-colors hover:bg-white hover:text-ink"
+            >
+              Subscribe
+            </button>
+          </form>
+
+          <p
+            id="newsletter-message"
+            class="min-h-6 text-[14px] font-bold text-white md:col-span-6 md:col-start-7"
+            aria-live="polite"
+            aria-atomic="true"
+          ></p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER: HUGE WORDMARK ================= -->
+    <footer class="on-ink bg-ink py-14 text-white">
+      <div class="site-container pt-6">
+        <div class="relative inline-block w-full">
+          <div id="footer-wordmark-stickers" class="pointer-events-none absolute inset-0 z-10" aria-hidden="true"></div>
+          <p class="font-display relative z-0 text-[clamp(40px,10vw,112px)] leading-none tracking-tight text-white">
+            Ani-Styles
+          </p>
+        </div>
+
+        <div class="mt-8 flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-6 sm:flex-row sm:items-center">
+          <nav aria-label="Footer navigation">
+            <ul class="flex flex-wrap items-center gap-6 text-[16px] font-medium">
+              <li><a href="#home" class="text-white hover:text-gold">Home</a></li>
+              <li><a href="#shop" class="text-white hover:text-gold">Shop</a></li>
+              <li><a href="#newsletter" class="text-white hover:text-gold">Newsletter</a></li>
+            </ul>
+          </nav>
+
+          <p class="text-[14px] text-white/75">
+            &copy; <span id="footer-year"></span> Ani-Styles
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ================= SLIDE-OUT CART DRAWER ================= -->
+    <div
+      id="cart-overlay"
+      class="cart-overlay fixed inset-0 z-50 hidden opacity-0"
+      aria-hidden="true"
+    ></div>
+
+    <aside
+      id="cart-drawer"
+      class="cart-drawer fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cart-drawer-title"
+      aria-hidden="true"
+      inert
+      tabindex="-1"
+    >
+      <div class="flex items-center justify-between border-b-2 border-ink/15 px-5 py-4">
+        <div>
+          <h2 id="cart-drawer-title" class="text-[20px]">Your cart</h2>
+          <p id="cart-drawer-subtitle" class="text-[14px] opacity-75">0 items</p>
+        </div>
+        <button
+          id="cart-close"
+          type="button"
+          class="inline-flex h-11 w-11 cursor-pointer items-center justify-center border-2 border-ink text-ink hover:border-cobalt hover:text-cobalt"
+          aria-label="Close cart"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="h-5 w-5"
+            aria-hidden="true"
+          >
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5">
+        <div
+          id="cart-empty"
+          class="border-2 border-dashed border-ink/25 p-8"
+        >
+          <div id="cart-empty-sticker" aria-hidden="true"></div>
+          <p class="font-display text-[20px]">Your cart is empty</p>
+          <p class="mt-2 text-[14px] opacity-80">
+            Add a poster, pack, polaroid set, sticker sheet or card to see it here.
+          </p>
+        </div>
+
+        <ul id="cart-items" class="flex flex-col gap-4" aria-label="Cart items"></ul>
+      </div>
+
+      <div class="border-t border-ink/15 p-5">
+        <div class="mb-4 flex items-center justify-between">
+          <span class="text-[16px] font-bold">Total</span>
+          <span id="cart-total" class="font-display text-[28px]">₹0</span>
+        </div>
+        <button
+          id="cart-keep-shopping"
+          type="button"
+          class="btn-vermilion min-h-12 w-full cursor-pointer text-[16px] font-bold"
+        >
+          Close and keep shopping
+        </button>
+      </div>
+    </aside>
+
+    <p id="cart-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+
+    <!-- ================= TEMPLATES ================= -->
+    <template id="poster-slide-template">
+      <article class="poster-slide overflow-hidden">
+        <div class="slide-bg relative flex h-full w-full items-center justify-center">
+          <img
+            class="slide-img h-full w-full object-cover"
+            src=""
+            alt=""
+            width="400"
+            height="500"
+          />
+          <div class="slide-fallback hidden px-6 text-center">
+            <p class="slide-fallback-name font-display text-[28px]"></p>
+          </div>
+          <!-- Frosted glass caption (only glass besides sticky navbar) -->
+          <div class="caption-glass absolute inset-x-0 bottom-0 p-4 text-white">
+            <div class="flex items-end justify-between gap-3">
+              <div>
+                <p class="slide-category text-[14px] text-white/80"></p>
+                <p class="slide-name font-display text-[20px]"></p>
+              </div>
+              <p class="slide-price font-display shrink-0 text-[20px] text-gold"></p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <template id="showcase-item-template">
+      <li class="showcase-item">
+        <!-- Artwork on the S-curve -->
+        <div class="showcase-art-slot">
+          <div class="showcase-art-wrap relative">
+            <div class="showcase-mat">
+              <div class="showcase-media-bg relative flex items-center justify-center overflow-hidden">
+                <img
+                  class="showcase-img block max-h-full max-w-full object-contain"
+                  src=""
+                  alt=""
+                  width="300"
+                  height="450"
+                  loading="lazy"
+                />
+                <p class="showcase-fallback hidden px-3 py-6 text-center font-display text-[15px] leading-tight"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Details on the dark ink side -->
+        <div class="showcase-detail-slot">
+          <div class="flex items-start gap-3">
+            <span class="showcase-icon shrink-0 pt-0.5 text-gold" aria-hidden="true"></span>
+            <div class="min-w-0 flex-1 border-l border-white/30 pl-3">
+              <h3 class="showcase-name font-display text-[15px] font-extrabold uppercase tracking-wide text-white xl:text-[17px]"></h3>
+              <p class="showcase-desc mt-1 line-clamp-2 text-[14px] leading-snug text-white/80"></p>
+              <div class="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1">
+                <span class="showcase-price font-display text-[18px] font-extrabold text-gold"></span>
+                <button
+                  type="button"
+                  class="showcase-add min-h-11 cursor-pointer text-[14px] font-bold text-white underline decoration-gold/80 underline-offset-4 transition-colors hover:text-gold"
+                >
+                  Add to cart
+                </button>
+              </div>
+              <span class="showcase-dash mt-1" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+      </li>
+    </template>
+
+    <template id="product-card-template">
+      <article class="product-card flex h-full flex-col gap-3">
+        <div class="media-stack">
+          <button
+            type="button"
+            class="product-detail-trigger media-frame block w-full cursor-pointer text-left"
+          >
+            <div class="media-bg relative flex aspect-[2/3] w-full items-center justify-center overflow-hidden">
+              <img
+                class="product-image h-full w-full object-cover"
+                src=""
+                alt=""
+                width="400"
+                height="600"
+                loading="lazy"
+              />
+              <p class="product-fallback hidden px-4 text-center font-display text-[20px]"></p>
+            </div>
+            <!-- Shown only on Polaroids -->
+            <span class="polaroid-caption hidden pt-2 text-[14px] font-medium"></span>
+          </button>
+        </div>
+
+        <div class="flex flex-1 flex-col gap-2 pt-1">
+          <div class="flex items-baseline justify-between gap-2">
+            <h3 class="product-name text-[18px] leading-snug"></h3>
+            <p class="product-price font-display shrink-0 text-[18px] text-ink"></p>
+          </div>
+
+          <!-- Option chips -->
+          <div class="option-chips mt-auto flex flex-wrap gap-1.5 pt-1" role="group"></div>
+
+          <div class="mt-1 flex items-center gap-2">
+            <button
+              type="button"
+              class="add-to-cart-btn btn-add-outline flex-1 cursor-pointer text-[14px] font-bold"
+            >
+              Add to cart
+            </button>
+            <button
+              type="button"
+              class="details-text-btn min-h-11 cursor-pointer border-2 border-ink/25 px-3 text-[13px] font-bold text-ink hover:border-cobalt hover:text-cobalt"
+            >
+              Details
+            </button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <template id="cart-item-template">
+      <li class="flex flex-col gap-3 border-2 border-ink/20 bg-white/90 p-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="cart-item-name font-display text-[16px]"></p>
+            <p class="cart-item-option text-[14px] opacity-80"></p>
+            <p class="cart-item-unit text-[14px] opacity-75"></p>
+          </div>
+          <p class="cart-item-subtotal font-display text-[16px]"></p>
+        </div>
+
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              class="cart-qty-minus inline-flex h-11 w-11 cursor-pointer items-center justify-center border-2 border-ink text-[16px] font-bold"
+            >
+              −
+            </button>
+            <span class="cart-item-qty min-w-6 text-center text-[16px] font-bold"></span>
+            <button
+              type="button"
+              class="cart-qty-plus inline-flex h-11 w-11 cursor-pointer items-center justify-center border-2 border-ink text-[16px] font-bold"
+            >
+              +
+            </button>
+          </div>
+
+          <button
+            type="button"
+            class="cart-item-remove min-h-11 cursor-pointer px-3 text-[14px] font-bold text-cobalt underline underline-offset-4 hover:text-vermilion"
+          >
+            Remove
+          </button>
+        </div>
+      </li>
+    </template>
+
+    <!-- ================= PRODUCT DETAILS MODAL ================= -->
+    <div
+      id="detail-overlay"
+      class="detail-overlay fixed inset-0 z-50 hidden items-center justify-center p-4 opacity-0"
+      aria-hidden="true"
+      inert
+    >
+      <div
+        id="detail-modal"
+        class="detail-modal relative max-h-[90vh] w-full max-w-3xl overflow-y-auto p-5 sm:p-8"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="detail-title"
+        tabindex="-1"
+      >
+        <button
+          id="detail-close"
+          type="button"
+          class="absolute top-3 right-3 inline-flex h-11 w-11 cursor-pointer items-center justify-center border-2 border-ink bg-white text-ink hover:border-cobalt hover:text-cobalt"
+          aria-label="Close product details"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="h-5 w-5"
+            aria-hidden="true"
+          >
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-12">
+          <div class="sm:col-span-5">
+            <div id="detail-media-bg" class="relative flex aspect-[2/3] w-full items-center justify-center overflow-hidden border-2 border-ink">
+              <img
+                id="detail-image"
+                src=""
+                alt=""
+                width="480"
+                height="720"
+                class="h-full w-full object-cover"
+              />
+              <p id="detail-fallback" class="hidden px-4 text-center font-display text-[20px]"></p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3 pr-8 sm:col-span-7 sm:pr-6">
+            <p id="detail-category" class="text-[13px] font-bold text-cobalt"></p>
+            <h2 id="detail-title" class="font-display text-[24px] leading-tight sm:text-[28px]"></h2>
+            <p id="detail-price" class="font-display text-[24px] text-ink"></p>
+            <p id="detail-description" class="text-[15px] leading-relaxed text-ink/85"></p>
+
+            <dl class="mt-1 flex flex-col gap-2 border-y border-ink/15 py-3 text-[14px]">
+              <div>
+                <dt class="font-bold text-ink">Character</dt>
+                <dd id="detail-character" class="text-ink/80"></dd>
+              </div>
+              <div>
+                <dt class="font-bold text-ink">Series</dt>
+                <dd id="detail-series" class="text-ink/80"></dd>
+              </div>
+              <div>
+                <dt class="font-bold text-ink">Material</dt>
+                <dd id="detail-material" class="text-ink/80"></dd>
+              </div>
+            </dl>
+
+            <div class="mt-1">
+              <p class="mb-1.5 text-[13px] font-bold text-ink">Options</p>
+              <div id="detail-options" class="flex flex-wrap gap-2" role="group" aria-label="Choose product option"></div>
+            </div>
+
+            <button
+              id="detail-add-btn"
+              type="button"
+              class="btn-vermilion mt-3 min-h-12 w-full cursor-pointer text-[16px] font-bold"
+            >
+              Add to cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="products.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="stickers.js" defer></script>
+  </body>
+</html>

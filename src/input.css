@@ -1,0 +1,958 @@
+@import "tailwindcss";
+
+/*
+  Flat, solid colour tokens for Ani-Styles (bright theme only).
+  Rhythm: ink hero -> bright paper/white product area -> vermilion newsletter -> ink footer.
+*/
+@theme {
+  --color-ink: #1b1b1b;
+  --color-vermilion: #d3381c;
+  --color-gold: #d8a431;
+  --color-cobalt: #2742c8;
+  --color-white: #ffffff;
+
+  --font-display: "Shippori Mincho B1", Georgia, "Times New Roman", serif;
+  --font-body: "Zen Kaku Gothic New", "Segoe UI", system-ui, sans-serif;
+  --font-quote: "Yuji Syuku", "Shippori Mincho B1", Georgia, serif;
+}
+
+.font-quote {
+  font-family: var(--font-quote);
+}
+
+/* Base typography and spacing rhythm */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  background-color: #ffffff;
+  color: #1b1b1b;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  line-height: 1.1;
+}
+
+.hero-title {
+  font-size: clamp(30px, 4.4vw, 56px);
+  line-height: 1.08;
+}
+
+/* Single consistent container width (1200px) */
+.site-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+@media (min-width: 640px) {
+  .site-container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+/* Section vertical padding: 56px phone, 96px desktop */
+.section-pad {
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+
+@media (min-width: 768px) {
+  .section-pad {
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+}
+
+/* Glassmorphism ONLY on sticky navbar (frosted white) and carousel caption */
+.nav-glass {
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid #1b1b1b;
+  color: #1b1b1b;
+}
+
+.caption-glass {
+  background-color: rgba(27, 27, 27, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+/* Focus outlines: cobalt on light, gold on ink */
+:focus-visible {
+  outline: 3px solid #2742c8;
+  outline-offset: 2px;
+}
+
+.on-ink :focus-visible {
+  outline: 3px solid #d8a431;
+  outline-offset: 2px;
+}
+
+.on-vermilion :focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Collector's print catalogue hero panel */
+.catalogue-panel {
+  max-width: 1040px;
+  background-color: #ffffff;
+  color: #1b1b1b;
+  border: 1px solid #1b1b1b;
+  box-shadow: 12px 12px 0 #1b1b1b;
+}
+
+.catalogue-row {
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.catalogue-row[aria-pressed="true"] {
+  background-color: #1b1b1b;
+  color: #ffffff;
+}
+
+.catalogue-row[aria-pressed="true"] .row-category {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.catalogue-row[aria-pressed="true"] .row-price {
+  color: #d8a431;
+}
+
+/* Primary action button */
+.btn-vermilion {
+  background-color: #d3381c;
+  color: #ffffff;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.btn-vermilion:hover {
+  background-color: #b82f16;
+  transform: translateY(-2px);
+}
+
+/* Category filter text tabs with thick cobalt underline on active */
+.filter-btn {
+  min-height: 44px;
+  padding: 0 4px;
+  border-bottom: 3px solid transparent;
+  color: rgba(27, 27, 27, 0.7);
+  background-color: transparent;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.filter-btn:hover {
+  color: #1b1b1b;
+}
+
+.filter-btn[aria-pressed="true"] {
+  border-bottom-color: #2742c8;
+  color: #1b1b1b;
+}
+
+/* Option chips on exhibition-wall products */
+.option-chip {
+  min-height: 36px;
+  min-width: 44px;
+  padding: 4px 10px;
+  border: 1px solid rgba(27, 27, 27, 0.35);
+  color: #1b1b1b;
+  background-color: transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.option-chip[aria-pressed="true"] {
+  background-color: #1b1b1b;
+  border-color: #1b1b1b;
+  color: #ffffff;
+}
+
+/* Outlined ink Add to cart button that fills vermilion on hover/focus */
+.btn-add-outline {
+  min-height: 44px;
+  border: 2px solid #1b1b1b;
+  color: #1b1b1b;
+  background-color: transparent;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.btn-add-outline:hover,
+.btn-add-outline:focus-visible {
+  background-color: #d3381c;
+  border-color: #d3381c;
+  color: #ffffff;
+}
+
+/* Hero Poster Wall Carousel — overlapping tilted prints */
+.poster-stage {
+  position: relative;
+  height: 360px;
+  width: 100%;
+  max-width: 310px;
+  margin-left: auto;
+  margin-right: auto;
+  touch-action: pan-y;
+}
+
+@media (min-width: 640px) {
+  .poster-stage {
+    height: 410px;
+    max-width: 350px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .poster-stage {
+    height: 360px;
+    max-width: 340px;
+    margin-right: 0;
+  }
+}
+
+.poster-slide {
+  position: absolute;
+  inset: 0;
+  width: 82%;
+  height: 92%;
+  margin: auto;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease,
+    z-index 0s linear 0.1s;
+  box-shadow: 0 20px 38px rgba(0, 0, 0, 0.32);
+  border: 2px solid #1b1b1b;
+}
+
+.poster-slide[data-pos="0"] {
+  z-index: 30;
+  opacity: 1;
+  transform: translateX(0) rotate(2.5deg) scale(1);
+}
+
+.poster-slide[data-pos="1"] {
+  z-index: 20;
+  opacity: 0.94;
+  transform: translateX(14%) translateY(3%) rotate(8deg) scale(0.88);
+}
+
+.poster-slide[data-pos="-1"] {
+  z-index: 15;
+  opacity: 0.9;
+  transform: translateX(-14%) translateY(5%) rotate(-6deg) scale(0.86);
+}
+
+.poster-slide[data-pos="hidden"] {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(0) scale(0.76);
+}
+
+/* Shape follows the physical object */
+.shape-poster .media-frame {
+  border-radius: 0;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.14);
+}
+
+.shape-pack {
+  position: relative;
+}
+
+.shape-pack .media-stack {
+  position: relative;
+  padding-top: 8px;
+  padding-right: 8px;
+}
+
+.shape-pack .media-stack::before,
+.shape-pack .media-stack::after {
+  content: "";
+  position: absolute;
+  inset: 8px 8px 0 0;
+  border: 2px solid #1b1b1b;
+  background-color: #ffffff;
+  z-index: 0;
+  transition: transform 0.2s ease;
+}
+
+.shape-pack .media-stack::before {
+  transform: rotate(4deg) translate(6px, -4px);
+}
+
+.shape-pack .media-stack::after {
+  transform: rotate(-3deg) translate(-4px, -2px);
+}
+
+.shape-pack .media-frame {
+  position: relative;
+  z-index: 1;
+  border-radius: 0;
+  border: 2px solid #1b1b1b;
+}
+
+.shape-polaroid .media-frame {
+  background-color: #ffffff;
+  padding: 10px 10px 36px 10px;
+  border-radius: 2px;
+  border: 1px solid #d9d9d9;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
+}
+
+.shape-polaroid .polaroid-caption {
+  display: block;
+  color: #1b1b1b;
+}
+
+.shape-sticker .media-frame {
+  border-radius: 18px;
+  padding: 6px;
+  background-color: #ffffff;
+  border: 3px solid #1b1b1b;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+}
+
+.shape-card .media-frame {
+  border-radius: 16px;
+  border: 2px solid #1b1b1b;
+  overflow: hidden;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
+}
+
+/* Flat solid colour fallback blocks (zero gradients!) */
+.fallback-ink {
+  background-color: #1b1b1b;
+  color: #ffffff;
+}
+
+.fallback-vermilion {
+  background-color: #d3381c;
+  color: #ffffff;
+}
+
+.fallback-cobalt {
+  background-color: #2742c8;
+  color: #ffffff;
+}
+
+.fallback-gold {
+  background-color: #d8a431;
+  color: #1b1b1b;
+}
+
+.fallback-charcoal {
+  background-color: #303030;
+  color: #ffffff;
+}
+
+/* Slide-out cart drawer */
+.cart-overlay {
+  background-color: rgba(0, 0, 0, 0.58);
+  transition: opacity 0.22s ease;
+}
+
+.cart-drawer {
+  background-color: #f8e7d2;
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(248, 231, 210, 0.76) 0%,
+      rgba(248, 231, 210, 0.88) 18%,
+      rgba(248, 231, 210, 0.92) 50%,
+      rgba(248, 231, 210, 0.86) 82%,
+      rgba(248, 231, 210, 0.76) 100%
+    ),
+    url("../images/browse-bg.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #1b1b1b;
+  border-left: 2px solid #1b1b1b;
+  transform: translateX(100%);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cart-drawer.is-open {
+  transform: translateX(0);
+}
+
+@keyframes cart-bump {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.cart-bump {
+  animation: cart-bump 0.28s ease;
+}
+
+/* ================= EDITORIAL S-CURVE SHOWCASE ================= */
+.showcase-shell {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: #1b1b1b;
+  background-image: url("../images/showcase-mobile.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+/* Round vermilion brush seal containing 絵 */
+.brush-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 9999px;
+  background-color: #d3381c;
+  color: #ffffff;
+  font-family: var(--font-quote);
+  font-size: 32px;
+  line-height: 1;
+  border: 2px solid #9e2611;
+  box-shadow: 0 4px 12px rgba(211, 56, 28, 0.28);
+  transform: rotate(-6deg);
+}
+
+/* Hover / focus motion: straighten & lift artwork + grow vermilion dash */
+.showcase-dash {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: #d3381c;
+  transition: width 200ms ease;
+}
+
+.showcase-art-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.showcase-item:hover .showcase-dash,
+.showcase-item:focus-within .showcase-dash {
+  width: 56px;
+}
+
+.showcase-item:hover .showcase-art-wrap,
+.showcase-item:focus-within .showcase-art-wrap {
+  transform: rotate(0deg) translateY(-6px) scale(1.03);
+}
+
+/* ================= SHOWCASE PHYSICAL FRAMES (#shop ONLY) ================= */
+/*
+  Single upper-left light source -> soft deep shadow falls down-right.
+  Thin light outer edge keeps black frames visible on the dark ink side.
+*/
+
+/* Wall Posters & Poster Packs: black lacquer frame + gold line + white mat */
+.sc-frame-poster,
+.sc-frame-pack {
+  padding: 5px;
+  background-color: #1b1b1b;
+  outline: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 10px 14px 26px rgba(0, 0, 0, 0.44);
+}
+
+.sc-frame-poster .showcase-mat,
+.sc-frame-pack .showcase-mat {
+  padding: 8px;
+  background-color: #ffffff;
+  border: 1.5px solid #d8a431;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+@media (min-width: 1024px) {
+  .sc-frame-poster,
+  .sc-frame-pack {
+    padding: 8px;
+  }
+
+  .sc-frame-poster .showcase-mat,
+  .sc-frame-pack .showcase-mat {
+    padding: 12px;
+  }
+}
+
+.showcase-item:hover .sc-frame-poster .showcase-mat,
+.showcase-item:focus-within .sc-frame-poster .showcase-mat,
+.showcase-item:hover .sc-frame-pack .showcase-mat,
+.showcase-item:focus-within .sc-frame-pack .showcase-mat {
+  border-color: #f4ca5c;
+  box-shadow: 0 0 0 1px rgba(244, 202, 92, 0.45);
+}
+
+.showcase-item:hover .sc-frame-poster,
+.showcase-item:focus-within .sc-frame-poster,
+.showcase-item:hover .sc-frame-pack,
+.showcase-item:focus-within .sc-frame-pack {
+  box-shadow: 14px 20px 36px rgba(0, 0, 0, 0.52);
+}
+
+/* Poster Packs: two plain white prints fanned behind the framed front poster */
+.sc-frame-pack::before,
+.sc-frame-pack::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background-color: #faf6ef;
+  border: 1px solid rgba(27, 27, 27, 0.28);
+  z-index: -1;
+  box-shadow: 6px 10px 20px rgba(0, 0, 0, 0.3);
+  transition: transform 200ms ease;
+}
+
+.sc-frame-pack::before {
+  transform: rotate(6deg) translate(9px, -4px);
+}
+
+.sc-frame-pack::after {
+  transform: rotate(-5deg) translate(-8px, 4px);
+}
+
+.showcase-item:hover .sc-frame-pack::before,
+.showcase-item:focus-within .sc-frame-pack::before {
+  transform: rotate(8deg) translate(12px, -6px);
+}
+
+.showcase-item:hover .sc-frame-pack::after,
+.showcase-item:focus-within .sc-frame-pack::after {
+  transform: rotate(-7deg) translate(-11px, 6px);
+}
+
+/* Polaroids: white frame, deeper bottom edge, strip of vermilion washi tape at top */
+.sc-frame-polaroid {
+  padding: 7px 7px 22px 7px;
+  background-color: #ffffff;
+  border: 1px solid rgba(27, 27, 27, 0.14);
+  box-shadow: 10px 14px 26px rgba(0, 0, 0, 0.42);
+}
+
+.sc-frame-polaroid::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 54px;
+  height: 18px;
+  background-color: rgba(211, 56, 28, 0.84);
+  border-left: 1px dashed rgba(255, 255, 255, 0.38);
+  border-right: 1px dashed rgba(255, 255, 255, 0.38);
+  transform: translateX(-50%) rotate(-3deg);
+  z-index: 5;
+  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+@media (min-width: 1024px) {
+  .sc-frame-polaroid {
+    padding: 9px 9px 28px 9px;
+  }
+
+  .sc-frame-polaroid::before {
+    width: 62px;
+    height: 20px;
+  }
+}
+
+.showcase-item:hover .sc-frame-polaroid,
+.showcase-item:focus-within .sc-frame-polaroid {
+  box-shadow: 14px 20px 36px rgba(0, 0, 0, 0.5);
+}
+
+/* Cards: rounded corners, double gold hairline border */
+.sc-frame-card {
+  padding: 4px;
+  border-radius: 14px;
+  background-color: #1b1b1b;
+  border: 1.5px solid #d8a431;
+  outline: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 10px 14px 26px rgba(0, 0, 0, 0.44);
+}
+
+.sc-frame-card .showcase-mat {
+  border-radius: 10px;
+  border: 1px solid #d8a431;
+  overflow: hidden;
+  transition: border-color 200ms ease;
+}
+
+.showcase-item:hover .sc-frame-card,
+.showcase-item:focus-within .sc-frame-card {
+  border-color: #f4ca5c;
+  box-shadow: 14px 20px 36px rgba(0, 0, 0, 0.52);
+}
+
+.showcase-item:hover .sc-frame-card .showcase-mat,
+.showcase-item:focus-within .sc-frame-card .showcase-mat {
+  border-color: #f4ca5c;
+}
+
+/* Stickers: NO rectangular frame — soft round washi-paper backing + vermilion ring */
+.sc-frame-sticker {
+  padding: 12px;
+  border-radius: 9999px;
+  aspect-ratio: 1 / 1;
+  background-color: #f8e7d2;
+  border: 2px solid #d3381c;
+  outline: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 8px 12px 24px rgba(0, 0, 0, 0.36);
+}
+
+.sc-frame-sticker .showcase-mat {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sc-frame-sticker .showcase-media-bg {
+  background-color: transparent;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sc-frame-sticker .showcase-img {
+  max-height: 78%;
+  max-width: 78%;
+  filter:
+    drop-shadow(2px 0 0 #ffffff)
+    drop-shadow(-2px 0 0 #ffffff)
+    drop-shadow(0 2px 0 #ffffff)
+    drop-shadow(0 -2px 0 #ffffff)
+    drop-shadow(3px 5px 8px rgba(0, 0, 0, 0.28));
+}
+
+.showcase-item:hover .sc-frame-sticker,
+.showcase-item:focus-within .sc-frame-sticker {
+  box-shadow: 12px 18px 32px rgba(0, 0, 0, 0.46);
+  border-color: #d8a431;
+}
+
+/* Mobile & tablet stacked rows (< 1024px) */
+@media (max-width: 1023px) {
+  .showcase-shell {
+    padding: 40px 20px 56px;
+  }
+
+  .showcase-brand {
+    max-width: 340px;
+    margin-bottom: 36px;
+    padding: 20px;
+    background-color: rgba(248, 240, 224, 0.9);
+    color: #1b1b1b;
+    border-left: 3px solid #d3381c;
+  }
+
+  .showcase-list {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .showcase-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 14px;
+    background-color: rgba(20, 20, 20, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .showcase-item-large .showcase-art-slot {
+    width: 140px;
+    flex-shrink: 0;
+  }
+
+  .showcase-item-small .showcase-art-slot {
+    width: 112px;
+    flex-shrink: 0;
+  }
+
+  .showcase-detail-slot {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 399px) {
+  .showcase-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .showcase-item-large .showcase-art-slot,
+  .showcase-item-small .showcase-art-slot {
+    width: 100%;
+    max-width: 220px;
+  }
+}
+
+/* Desktop exact percentage S-curve layout (>= 1024px) */
+@media (min-width: 1024px) {
+  .showcase-shell {
+    aspect-ratio: 3 / 4;
+    background-image: url("../images/showcase-desktop.webp");
+  }
+
+  /* Brand block on warm paper: 4% to 28%, centred vertically at 45% */
+  .showcase-brand {
+    position: absolute;
+    left: 4%;
+    width: 24%;
+    top: 45%;
+    transform: translateY(-50%);
+    color: #1b1b1b;
+    z-index: 20;
+  }
+
+  .showcase-list {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .showcase-item {
+    position: static;
+  }
+
+  .showcase-art-slot {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 15;
+  }
+
+  .showcase-detail-slot {
+    position: absolute;
+    left: 73%;
+    width: 24%;
+    transform: translateY(-50%);
+    z-index: 20;
+  }
+
+  /* Slight extra right clearance at y=26% where the red S-curve bows farthest right */
+  .scurve-row-2 .showcase-detail-slot {
+    left: 74.5%;
+    width: 22.5%;
+  }
+
+  /* Large items: x=39%, height 18% */
+  .showcase-item-large .showcase-art-slot {
+    left: 39%;
+    height: 18%;
+    width: 18%;
+  }
+
+  /* Small items: x=61%, height 12% */
+  .showcase-item-small .showcase-art-slot {
+    left: 61%;
+    height: 12%;
+    width: 12%;
+  }
+
+  .showcase-art-wrap {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .showcase-mat,
+  .showcase-media-bg {
+    height: 100%;
+  }
+
+  /* Exact vertical centres for all 6 slots */
+  .scurve-row-1 .showcase-art-slot,
+  .scurve-row-1 .showcase-detail-slot {
+    top: 10%;
+  }
+  .scurve-row-2 .showcase-art-slot,
+  .scurve-row-2 .showcase-detail-slot {
+    top: 26%;
+  }
+  .scurve-row-3 .showcase-art-slot,
+  .scurve-row-3 .showcase-detail-slot {
+    top: 42%;
+  }
+  .scurve-row-4 .showcase-art-slot,
+  .scurve-row-4 .showcase-detail-slot {
+    top: 58%;
+  }
+  .scurve-row-5 .showcase-art-slot,
+  .scurve-row-5 .showcase-detail-slot {
+    top: 74%;
+  }
+  .scurve-row-6 .showcase-art-slot,
+  .scurve-row-6 .showcase-detail-slot {
+    top: 90%;
+  }
+
+  /* Individual resting tilts (-5 to +5 deg) */
+  .scurve-tilt-1 {
+    transform: rotate(-3deg);
+  }
+  .scurve-tilt-2 {
+    transform: rotate(4deg);
+  }
+  .scurve-tilt-3 {
+    transform: rotate(2deg);
+  }
+  .scurve-tilt-4 {
+    transform: rotate(-4deg);
+  }
+  .scurve-tilt-5 {
+    transform: rotate(-2deg);
+  }
+  .scurve-tilt-6 {
+    transform: rotate(3deg);
+  }
+}
+
+/* ================= BROWSE SECTION WASHI BACKGROUND ================= */
+/*
+  Two fixed-height slices (top & bottom) stay anchored so filtering the grid
+  never stretches the image. Both fade smoothly into the matching #f8e7d2 paper.
+*/
+.browse-paper {
+  position: relative;
+  background-color: #f8e7d2;
+  color: #1b1b1b;
+  overflow: hidden;
+}
+
+.browse-paper::before,
+.browse-paper::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  background-image: url("../images/browse-bg.webp");
+  background-repeat: no-repeat;
+  background-size: cover;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Top corners slice (plum left + ink/vermilion brush right) */
+.browse-paper::before {
+  top: 0;
+  height: 140px;
+  background-position: top center;
+  opacity: 0.55;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 30%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 30%, transparent 100%);
+}
+
+/* Bottom corners slice (ink/vermilion brush left + plum right) */
+.browse-paper::after {
+  bottom: 0;
+  height: 140px;
+  background-position: bottom center;
+  opacity: 0.55;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 30%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 0%, #000 30%, transparent 100%);
+}
+
+@media (max-width: 639px) {
+  .browse-paper.section-pad {
+    padding-top: 96px;
+    padding-bottom: 112px;
+  }
+}
+
+@media (min-width: 640px) {
+  .browse-paper.section-pad {
+    padding-top: 230px;
+    padding-bottom: 240px;
+  }
+
+  .browse-paper::before {
+    height: 300px;
+    opacity: 1;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 100%);
+  }
+
+  .browse-paper::after {
+    height: 300px;
+    opacity: 1;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 42%, transparent 100%);
+    mask-image: linear-gradient(to top, #000 0%, #000 42%, transparent 100%);
+  }
+}
+
+/* Product details modal */
+.detail-overlay {
+  background-color: rgba(0, 0, 0, 0.62);
+  transition: opacity 0.2s ease;
+}
+
+.detail-modal {
+  background-color: #ffffff;
+  color: #1b1b1b;
+  border: 2px solid #1b1b1b;
+  box-shadow: 12px 12px 0 #1b1b1b;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Decorative sticker shadows (no double outline on stickers that already have one) */
+.sticker-shadow {
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.24));
+}
+
+/* Die-cut white outline + soft shadow ONLY for stickers without their own border */
+.sticker-diecut {
+  filter:
+    drop-shadow(2px 0 0 #ffffff)
+    drop-shadow(-2px 0 0 #ffffff)
+    drop-shadow(0 2px 0 #ffffff)
+    drop-shadow(0 -2px 0 #ffffff)
+    drop-shadow(0 6px 10px rgba(0, 0, 0, 0.26));
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
